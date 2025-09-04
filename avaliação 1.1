@@ -1,0 +1,51 @@
+import java.util.Scanner;
+
+public class SistemaEscolar {
+
+    public static void main(String[] args) {
+
+        Scanner scanner = new Scanner(System.in);
+        double[] notas = new double[8];
+        double mediaFinal;
+
+        System.out.println("--- Sistema de Cálculo de Médias ---");
+        
+        // 1. Receber as 8 notas do aluno
+        for (int i = 0; i < 8; i++) {
+            System.out.printf("Digite a nota do %dº bimestre: ", i + 1);
+            notas[i] = scanner.nextDouble();
+        }
+
+        // 2. Calcular as médias bimestrais
+        System.out.println("\n--- Médias Bimestrais ---");
+        double media1bim = (notas[0] + notas[1]) / 2;
+        System.out.printf("Média 1º Bimestre: %.2f%n", media1bim);
+
+        double media2bim = (notas[2] + notas[3]) / 2;
+        System.out.printf("Média 2º Bimestre: %.2f%n", media2bim);
+        
+        double media3bim = (notas[4] + notas[5]) / 2;
+        System.out.printf("Média 3º Bimestre: %.2f%n", media3bim);
+        
+        double media4bim = (notas[6] + notas[7]) / 2;
+        System.out.printf("Média 4º Bimestre: %.2f%n", media4bim);
+
+
+        // 3. Calcular as médias semestrais
+        System.out.println("\n--- Médias Semestrais ---");
+        double media1sem = (media1bim + media2bim) / 2;
+        System.out.printf("Média 1º Semestre: %.2f%n", media1sem);
+
+        double media2sem = (media3bim + media4bim) / 2;
+        System.out.printf("Média 2º Semestre: %.2f%n", media2sem);
+
+        // 4. Calcular a média final
+        mediaFinal = (media1sem + media2sem) / 2;
+
+        // 5. Apresentar a média final
+        System.out.println("\n--- Média Final ---");
+        System.out.printf("Média Final do Aluno: %.2f%n", mediaFinal);
+        
+        scanner.close();
+    }
+}
